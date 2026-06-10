@@ -1,0 +1,6 @@
+aiogram
+aiohttp
+selenium
+webdriver-manager
+python-dotenv
+Pillow

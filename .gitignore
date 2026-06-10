@@ -1,0 +1,14 @@
+.codegraph/
+.venv/
+venv/
+bulk_auction_dev/.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+temp_*.jpg
+temp_*.jpeg
+temp_*.png

@@ -1,0 +1,81 @@
+You are working on the Bulk NFT Auction Bot (Jona Carbi’s Pop Ups). Currently, when multiple asset names are provided (comma or newline separated), the bot incorrectly concatenates them into one URL like:
+https://pepe.wtf/asset/{asset1}{asset2}{asset3}
+
+🔧 Change Required (Scraping Logic):
+• Instead of concatenating, the bot must fetch data separately for each asset.
+• For example:
+• https://pepe.wtf/asset/{asset1}
+• https://pepe.wtf/asset/{asset2}
+• https://pepe.wtf/asset/{asset3}
+• Each asset should be scraped independently, stored in a list of asset objects, and then passed to the message renderer.
+
+⸻
+
+📌 Message Rendering Requirements (Enhanced Renderer)
+
+When rendering bulk auctions, the final message must follow this exact structure:
+1. Horizontally Scrolling Images
+• Show all asset images in a Telegram media group (horizontal scroll gallery).
+2. Festive Header
+• A single festive banner:
+🎉 Jona Carbi’s Pop Ups 🎉
+
+3.	For Each Asset (stacked vertically, one after another):
+•	Asset Name (hyperlinked) → clickable link to the asset on tokenscan.io.
+•	Pinkish detail box (separate for each asset) containing:
+•	Series + Card Number
+•	Supply
+•	Directory
+•	Minted (creation date)
+•	Reserve (reserve price entered by user)
+•	Close the box.
+4.	Continue this layout for each asset in the provided list.
+
+•   Supply
+⸻
+
+📌 Example Layout (Simplified Text Mockup) Use the current pinkish boxes in the current code instead of the mockup boxes lines
+[Scrollable Images: Asset1.jpg, Asset2.jpg, Asset3.jpg]
+
+🎉 Jona Carbi’s Pop Ups 🎉
+
+🔗 [ASSETNAME1]
+┌──────────────────────────────┐
+│ Series + Card Number │
+│ Supply │
+│ Directory │
+│ Minted │
+│ Reserve │
+└──────────────────────────────┘
+
+🔗 [ASSETNAME2]
+┌──────────────────────────────┐
+│ Series + Card Number │
+│ Supply │
+│ Directory │
+│ Minted │
+│ Reserve │
+└──────────────────────────────┘
+
+🔗 [ASSETNAME3]
+┌──────────────────────────────┐
+│ Series + Card Number │
+│ Supply │
+│ Directory │
+│ Minted │
+│ Reserve │
+└──────────────────────────────┘
+
+📌 Technical Notes
+• Update pepe_scraper.py to loop through assets instead of concatenating them.
+• Ensure data_fetcher.py handles async calls efficiently (parallel requests for faster bulk scraping).
+• Update enhanced_message_renderer.py to stack asset blocks vertically while keeping images grouped horizontally.
+• Make sure hyperlinking is applied per asset name (tokenscan.io/asset/{assetname}).
+• Apply consistent styling (pinkish box theme) for each asset’s detail section.
+
+⸻
+
+⚡ Deliverable: After the update, the bot must:
+1. Scrape assets individually.
+2. Generate a horizontal scroll image gallery.
+3. Produce a stacked, stylized auction card with the layout above.
